@@ -284,7 +284,8 @@
                 try {
                     const res = await fetch(ENDPOINT, {
                         method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
+                        // text/plain evita el preflight CORS, que Apps Script no responde
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                         body: JSON.stringify(data),
                         mode: 'cors',
                     });
@@ -316,7 +317,7 @@
                     // Fallback: intentar sendBeacon
                     try {
                         navigator.sendBeacon(ENDPOINT, JSON.stringify(data));
-                        msg.textContent = 'Inscripción enviada (fallback). Gracias.';
+                        msg.textContent = 'Inscripción enviada. Gracias — te contactaremos pronto.';
                         form.reset();
                     } catch (err) {
                         msg.textContent = 'No se pudo enviar la inscripción. Revisá tu conexión.';
